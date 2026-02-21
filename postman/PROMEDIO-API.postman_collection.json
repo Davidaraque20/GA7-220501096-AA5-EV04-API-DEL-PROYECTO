@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "PROMEDIO – API",
+    "description": "Colección para testing de la API del proyecto PROMEDIO (evidencia AA5-EV04)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "API Info",
+      "item": [
+        {
+          "name": "GET API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estudiantes",
+      "item": [
+        {
+          "name": "Listar estudiantes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/estudiantes"
+          }
+        },
+        {
+          "name": "Obtener estudiante por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/estudiantes/1"
+          }
+        },
+        {
+          "name": "Crear estudiante",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez\",\n  \"documento\": \"123456\",\n  \"email_contacto\": \"padre@ejemplo.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/estudiantes"
+          }
+        },
+        {
+          "name": "Actualizar estudiante",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez García\",\n  \"documento\": \"123456\",\n  \"email_contacto\": \"contacto@ejemplo.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/estudiantes/1"
+          }
+        },
+        {
+          "name": "Eliminar estudiante",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/estudiantes/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Materias",
+      "item": [
+        {
+          "name": "Listar materias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/materias"
+          }
+        },
+        {
+          "name": "Obtener materia por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/materias/1"
+          }
+        },
+        {
+          "name": "Crear materia",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Matemáticas\",\n  \"codigo\": \"MAT-01\",\n  \"ponderacion\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/materias"
+          }
+        },
+        {
+          "name": "Actualizar materia",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Matemáticas I\",\n  \"codigo\": \"MAT-01\",\n  \"ponderacion\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/materias/1"
+          }
+        },
+        {
+          "name": "Eliminar materia",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/materias/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calificaciones",
+      "item": [
+        {
+          "name": "Listar calificaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/calificaciones"
+          }
+        },
+        {
+          "name": "Listar por estudiante y periodo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/calificaciones?estudiante_id=1&periodo=2025-1"
+          }
+        },
+        {
+          "name": "Registrar calificación",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante_id\": 1,\n  \"materia_id\": 1,\n  \"valor\": 4.5,\n  \"periodo\": \"2025-1\"\n}"
+            },
+            "url": "{{baseUrl}}/api/calificaciones"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Promedios",
+      "item": [
+        {
+          "name": "Obtener promedios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/promedios?estudiante_id=1&periodo=2025-1"
+          }
+        },
+        {
+          "name": "Obtener promedios ponderados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/promedios?estudiante_id=1&periodo=2025-1&ponderado=true"
+          }
+        }
+      ]
+    }
+  ]
+}

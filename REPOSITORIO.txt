@@ -1,0 +1,3 @@
+https://github.com/TU_USUARIO/promedio-api
+
+(Reemplazar con la URL real del repositorio una vez creado y subido el proyecto.)
